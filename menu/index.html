@@ -2,93 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Svaasa Cafe Menu</title>
-<meta name="claude:search" content="The food and drinks menu for a rooftop cafe, loaded live from the cafe's menu spreadsheet. Guests jump between categories, search dishes and switch to veg only; each item shows veg or non-veg marks, tags like Must Try or Spicy, a short description and prices in rupees. Black and white with a banana-yellow accent, like a printed cafe menu card.">
+<meta name="claude:search" content="The food and drinks menu for a rooftop cafe, loaded live from the cafe's menu spreadsheet. A sunset rooftop banner with the cafe's monkey logo leads into cream menu cards on a dark deck; guests jump between categories, search dishes and switch to veg only. Each item shows veg or non-veg marks, tags like Must Try or Spicy, a short description and its price after the description, with highlighted dishes boxed at the top of each group.">
+<meta name="theme-color" content="#ff9a3c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a cafe menu card, read at the table with one thumb
-   IDEA the printed menu card: black header strip, dotted price leaders, veg marks
-   PICTURE logo plus a band of category chips; the list itself is the content
-   COLOUR white ground, black ink, banana yellow #ffcc1a accent (guess, same as home)
-   TYPE Teko for blocky headings like the logo, Open Sans for text
-   LAYOUT one column, max 560px: header, sticky chips + search, sections, footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f3f3f3);--soft:light-dark(#5c5c5c,#b5b5b5);--sky:light-dark(#fff4cc,#1b1a14);--line:light-dark(#e3e3e3,#2c2c2c);--chip:light-dark(#f2f2f2,#1f1f1f);--acc:#ffcc1a;--veg:#1a8a3a;--non:#c0262d}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: the cafe's menu, read at the table with one thumb, same world as the home page
+   IDEA printed cream menu cards laid on the rooftop deck at sunset
+   PICTURE a short sunset skyline banner with string lights and the hanging logo sign
+   COLOUR fixed dusk world: marigold to coral sky, charcoal deck #161412, cream paper #fff6e6, marigold accent
+   TYPE Teko for headings and prices, Open Sans for dish text
+   LAYOUT one column up to 560px: banner, title and hours, sticky search + chips, one cream card per category */
+:root{color-scheme:dark;--deck:#161412;--deck2:#211d1a;--paper:#fff6e6;--ink:#1a1512;--soft:#6b5a4a;--dsoft:#c9bba8;--gold:#ffb627;--orange:#ff8a2b;--line:#eadcc4;--dline:#3a332d;--veg:#1a8a3a;--non:#c0262d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{scroll-padding-top:128px}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 0 10px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.back:focus-visible,.chips a:focus-visible,.tog:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:130px}
+body{background:radial-gradient(70% 40% at 50% 0,rgba(255,154,60,.55),transparent 75%) no-repeat,var(--deck);color:var(--paper);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;background:var(--deck);min-height:100svh;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+@media(min-width:600px){.wrap{box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+.scene{position:relative;height:clamp(190px,52vw,250px);overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.back{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;background:rgba(22,20,18,.82);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;backdrop-filter:blur(4px)}
 .back svg{width:18px;height:18px}
-.hero{background:var(--sky);border-radius:20px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.sign{background:#fff;border:2px solid #111;border-radius:14px;padding:10px 12px}
+.back:focus-visible,.chips a:focus-visible,.tog:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sign{position:absolute;z-index:2;left:50%;top:34%;width:min(56%,250px);transform:translateX(-50%);transform-origin:50% -40px;animation:sway 5s ease-in-out infinite alternate}
+.sign::before,.sign::after{content:"";position:absolute;top:-60px;width:2px;height:62px;background:#2a211b}
+.sign::before{left:16%}
+.sign::after{right:16%}
+.sign .board{background:#fff;border:3px solid #111;border-radius:14px;padding:7px 9px 5px;box-shadow:0 8px 0 -3px rgba(0,0,0,.25),0 14px 24px rgba(60,20,0,.35)}
 .sign img{display:block;width:100%;height:auto}
-h1{font:600 clamp(36px,10vw,48px)/1.05 Teko,"Arial Narrow",sans-serif;margin:0;letter-spacing:.01em}
-.hero p{margin:0;color:var(--soft);font-size:15px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+@keyframes sway{from{transform:translateX(-50%) rotate(-1.4deg)}to{transform:translateX(-50%) rotate(1.4deg)}}
+.bulb{animation:glow 2.2s ease-in-out infinite alternate}
+.bulb:nth-child(3n){animation-delay:.7s}
+.bulb:nth-child(3n+1){animation-delay:1.4s}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.intro{padding:14px 16px 4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+h1{font:600 clamp(40px,11vw,52px)/1 Teko,"Arial Narrow",sans-serif;margin:0;color:var(--paper)}
+h1 span{color:var(--gold)}
+.open{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 10px;border-radius:999px;background:var(--deck2);border:1px solid var(--dline);font-size:14px;font-weight:600;white-space:nowrap}
+.open i{width:9px;height:9px;border-radius:50%;background:#8a8a8a;flex:none}
+.open.on i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.hl{flex-basis:100%;margin:4px 0 0;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--ink);font-weight:700;font-size:14px}
+.note{flex-basis:100%;margin:4px 0 0;padding:9px 12px;border:1px dashed var(--dsoft);border-radius:12px;font-size:13px;color:var(--dsoft)}
+.hl[hidden],.note:empty{display:none}
+.bar{position:sticky;top:0;z-index:5;background:rgba(22,20,18,.96);backdrop-filter:blur(6px);padding:12px 16px 10px;border-bottom:1px solid var(--dline)}
 .tools{display:flex;gap:10px;margin-bottom:10px}
-.search{flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
-.search:focus-within{border-color:var(--ink)}
-.search svg{width:18px;height:18px;flex:none;color:var(--soft)}
-.search input{flex:1;border:0;background:none;color:var(--ink);font:16px "Open Sans",sans-serif;height:44px;outline:none}
-.tog{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
-.tog[aria-pressed=true]{border-color:var(--veg);background:color-mix(in srgb,var(--veg) 12%,var(--bg))}
+.search{flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid var(--dline);border-radius:14px;padding:0 12px;background:var(--deck2)}
+.search:focus-within{border-color:var(--gold)}
+.search svg{width:18px;height:18px;flex:none;color:var(--dsoft)}
+.search input{flex:1;border:0;background:none;color:var(--paper);font:16px "Open Sans",sans-serif;height:44px;outline:none}
+.search input::placeholder{color:#9c8f80}
+.tog{display:inline-flex;align-items:center;gap:8px;height:47px;padding:0 12px;border-radius:14px;border:1.5px solid var(--dline);background:var(--deck2);color:var(--paper);font:600 14px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.tog[aria-pressed=true]{border-color:#3ddc84;background:#173a24}
+.tog .mk{background:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-.chips a.on{background:#111;color:#fff}
-:root[data-theme=dark] .chips a.on{background:var(--acc);color:#111}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips a.on{background:var(--acc);color:#111}}
-section{padding-top:22px}
-h2{font:600 30px/1.05 Teko,"Arial Narrow",sans-serif;margin:0 0 2px;display:flex;align-items:baseline;gap:10px}
-h2 small{font:400 13px "Open Sans",sans-serif;color:var(--soft)}
-ul{list-style:none;margin:0;padding:0}
-li{padding:12px 0;border-bottom:1px solid var(--line)}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--deck2);border:1px solid var(--dline);color:var(--paper);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.chips a.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+main{padding:0 12px}
+section{margin-top:16px;background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+h2{font:600 32px/1 Teko,"Arial Narrow",sans-serif;margin:0;padding:14px 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:linear-gradient(135deg,var(--gold),var(--orange))}
+h2 small{font:600 13px "Open Sans",sans-serif;color:#4a2a0c}
+ul{list-style:none;margin:0;padding:0 16px 6px}
+li{padding:13px 0;border-bottom:1px dashed var(--line)}
 li:last-child{border-bottom:0}
+.sub{padding:14px 0 0;border-bottom:0;font:600 22px/1 Teko,"Arial Narrow",sans-serif;color:#b0560e;letter-spacing:.02em}
 .row{display:flex;align-items:baseline;gap:8px}
-.mk{flex:none;width:14px;height:14px;border:1.5px solid var(--veg);display:grid;place-items:center;transform:translateY(2px)}
+.mk{flex:none;width:14px;height:14px;border:1.5px solid var(--veg);border-radius:2px;display:grid;place-items:center;transform:translateY(2px)}
 .mk::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--veg)}
 .mk.n{border-color:var(--non)}
 .mk.n::after{border-radius:0;width:0;height:0;background:none;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--non)}
-.nm{font-weight:700;flex:0 1 auto}
-.tag{font-size:12px;font-weight:700;background:var(--acc);color:#111;border-radius:6px;padding:1px 6px;white-space:nowrap}
-.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
-.pr{flex:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mks{flex:none;display:inline-flex;gap:3px}
-.sub{padding:14px 0 2px;border-bottom:0;font:600 14px "Open Sans",sans-serif;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0 22px}
+.nm{font-weight:700;flex:0 1 auto}
+.pr{margin-left:6px;font-weight:700;color:var(--ink);white-space:nowrap}
+.star{margin:8px -10px;padding:12px 10px;border:2px solid var(--gold);border-radius:14px;background:#fff0cc}
+.star + li{border-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0 22px}
+.tag{font-size:12px;font-weight:700;background:var(--ink);color:var(--gold);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .tag.hot{background:var(--non);color:#fff}
-.hl{margin:0;padding:8px 12px;border-radius:10px;background:#111;color:#fff;font-weight:600;font-size:14px}
-.hl[hidden],.note:empty{display:none}
+.ds{margin:3px 0 0 22px;color:var(--soft);font-size:14px;line-height:1.45}
 .mks + .nm{margin-left:0}
-.ds{margin:2px 0 0 22px;color:var(--soft);font-size:14px;line-height:1.45}
-.empty{padding:28px 0;text-align:center;color:var(--soft)}
-.note{margin:0;padding:10px 12px;border:1px dashed var(--soft);border-radius:12px;font-size:13px;color:var(--soft)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--soft)}
+.empty{margin:24px 0;padding:28px 16px;text-align:center;color:var(--dsoft);border:1px dashed var(--dline);border-radius:20px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:20px 16px 0;font-size:13px;color:var(--dsoft)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-footer{margin-top:22px;text-align:center;font-size:13px;color:var(--soft)}
-footer a{color:var(--ink)}
+.legend .mk{background:#fff}
+footer{margin:22px 16px 0;padding-top:16px;border-top:1px dashed var(--dline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--dsoft)}
+footer a{color:var(--paper);font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.sign,.bulb{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
+  <header class="scene" aria-label="Svaasa Rooftop Cafe at sunset">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ffa149"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="220" fill="url(#sky)"/>
+      <circle cx="330" cy="150" r="80" fill="url(#sun)"/>
+      <circle cx="330" cy="150" r="28" fill="#fff0c2"/>
+      <path d="M0 190V160h18v-10h14v10h20v-22h12v-8h6v8h12v34h16v-26h22v-14h10v14h18v38h14v-20h26v-30h8v-12h4v12h8v30h20v26h16v-34h30v20h12v-28h18v28h22v18h22v-24h20v40z" fill="#e8743f" opacity=".75"/>
+      <path d="M0 220v-40h26v-18h22v58zM48 220v-30h10q14-30 28 0h10v30zM96 220v-52h30v52zM126 220v-36h8v-46h6v-10l3-8 3 8v10h6v46h8v36zM160 220v-24h40v24zM200 220v-58h12v-12h20v12h12v58zM244 220v-30h36v30zM280 220v-48h28v48zM308 220v-26h10q16-34 32 0h10v26zM360 220v-44h40v44z" fill="#a8452a"/>
+      <g fill="#ffd27a" opacity=".8"><rect x="104" y="178" width="5" height="6"/><rect x="114" y="192" width="5" height="6"/><rect x="208" y="172" width="5" height="6"/><rect x="226" y="186" width="5" height="6"/><rect x="288" y="182" width="5" height="6"/><rect x="372" y="190" width="5" height="6"/><rect x="34" y="190" width="5" height="6"/></g>
+      <rect x="0" y="212" width="400" height="8" fill="#161412"/>
+      <path d="M-10 14 Q100 70 200 26 T410 18" fill="none" stroke="#2a211b" stroke-width="2"/>
+      <g fill="#fff1b8" stroke="#2a211b" stroke-width="1">
+        <circle class="bulb" cx="12" cy="24" r="4.5"/><circle class="bulb" cx="42" cy="37" r="4.5"/><circle class="bulb" cx="72" cy="45" r="4.5"/><circle class="bulb" cx="104" cy="47" r="4.5"/><circle class="bulb" cx="136" cy="43" r="4.5"/><circle class="bulb" cx="168" cy="35" r="4.5"/><circle class="bulb" cx="200" cy="26" r="4.5"/><circle class="bulb" cx="234" cy="19" r="4.5"/><circle class="bulb" cx="268" cy="15" r="4.5"/><circle class="bulb" cx="302" cy="14" r="4.5"/><circle class="bulb" cx="336" cy="15" r="4.5"/><circle class="bulb" cx="370" cy="17" r="4.5"/>
+      </g>
+    </svg>
     <a class="back" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-  </div>
+    <div class="sign"><div class="board"><img src="../logo.png" alt="Svaasa Rooftop Cafe"></div></div>
+  </header>
 
-  <header class="hero">
-    <div class="sign"><img src="../logo.png" alt="Svaasa Rooftop Cafe logo"></div>
-    <h1>Our menu</h1>
-    <p id="hrs">Open daily, 10:30 AM to 10:30 PM</p>
+  <div class="intro">
+    <h1>Our <span>menu</span></h1>
+    <p class="open" id="open"><i></i><span id="hrs">Open daily, 10:30 AM to 10:30 PM</span></p>
     <p class="hl" id="hl" hidden></p>
     <p class="note" id="src"></p>
-  </header>
+  </div>
 
   <div class="bar">
     <div class="tools">
@@ -101,7 +135,7 @@ footer a{color:var(--ink)}
   <main id="list"></main>
 
   <div class="legend"><span><span class="mk" aria-hidden="true"></span>Vegetarian</span><span><span class="mk n" aria-hidden="true"></span>Non-vegetarian</span><span><span class="mks"><span class="mk"></span><span class="mk n"></span></span>Veg and non-veg options</span></div>
-  <footer><a href="../index.html">Back to Svaasa home</a></footer>
+  <footer><span>Svaasa Rooftop Cafe</span><a href="../index.html">Back to Svaasa home</a></footer>
 </div>
 <script id="snapshot" type="application/json">[{"id":"soups","name":"Soups","items":[{"n":"Tomato Soup","p":["179"],"t":"v","d":"Rich and tangy tomato soup with herbs - warm, comforting, and classic.","s":"Continental"},{"n":"Cream of Mushroom Soup","p":["179"],"t":"v","d":"Smooth and creamy mushroom soup - earthy, rich, and flavorful.","s":"Continental"},{"n":"Brocolli Soup","p":["179"],"t":"v","d":"Healthy and creamy broccoli soup - light, nutritious, and delicious.","s":"Continental","g":["Must Try"]},{"n":"Cream of Chicken Soup","p":["199"],"t":"n","d":"Velvety chicken soup with a creamy base - hearty and comforting.","s":"Continental"},{"n":"Hot & Sour Soup Veg/Non-Veg","p":["179","199"],"t":"b","d":"Spicy and tangy hot and sour soup.","s":"Chinese"},{"n":"Manchow Soup Veg/Non-Veg","p":["179","199"],"t":"b","d":"Flavorful and spicy Manchow soup.","s":"Chinese"},{"n":"Lemon Coriander Soup Veg/Non-Veg","p":["179","199"],"t":"b","d":"Scrumptious & delicious soup made with a refreshing combination of lemon juice, fresh coriander leaves and a few vegetables.","s":"Chinese","g":["Must Try"]}]},{"id":"starters","name":"Starters","items":[{"n":"Veg Nuggets","p":["179"],"t":"v","d":"Crispy golden bites made with seasoned vegetables—crunchy on the outside, soft inside, and perfect for snacking.","s":"Continental"},{"n":"French Fries Salted/Peri Peri","p":["159","179"],"t":"v","d":"Golden, crispy fries seasoned with classic salt or spicy peri peri—crunchy, flavorful, and perfect for snacking.","s":"Continental"},{"n":"Cheese French Fries","p":["199"],"t":"v","d":"Crispy golden fries loaded with melted cheese—gooey, indulgent, and irresistibly delicious.","s":"Continental"},{"n":"Jalapeno Poppers","p":["239"],"t":"v","d":"Crispy cheese balls with a spicy jalapeno kick.","s":"Continental","g":["Must Try"]},{"n":"Veg Cheese Nachos","p":["239"],"t":"v","d":"The premium corn tortilla chips loaded with fresh veggies, finished with Salsa and melted Cheese for the ultimate crunch.","s":"Continental"},{"n":"Non-Veg Nachos","p":["249"],"t":"n","d":"The premium corn tortilla chips loaded with savory seasoned meat, melted cheese, and fresh toppings for the ultimate protein-packed snack.","s":"Continental"},{"n":"Chicken Chips (Crispy Fried Chicken)","p":["249"],"t":"n","d":"Thin, crispy fried chicken bites—crunchy, juicy, and full of flavor.","s":"Continental"},{"n":"Chicken Popcorn Piri Piri","p":["239"],"t":"n","d":"Seasoned chicken coated & deep fried, sprinkled with piri piri seasoning.","s":"Continental"},{"n":"Peri Peri Chicken","p":["239"],"t":"n","d":"Tangy and spiced with citrus & paprika mildly luscious chicken dish. Grilled to perfection until tender and juicy.","s":"Continental"},{"n":"Barbeque Chicken Wings","p":["259"],"t":"n","d":"Crispy baked chicken wings, smothered in a sweet & tangy homemade barbecue sauce.","s":"Continental"},{"n":"Peri Peri Chicken Wings","p":["259"],"t":"n","d":"Spicy and tangy peri peri chicken wings.","s":"Continental","g":["Spicy"]},{"n":"Fish Fingers","p":["299"],"t":"n","d":"De-boned fish strips, breaded or battered with mustard sauce and deep fried.","s":"Continental"},{"n":"Fish & Chips","p":["299"],"t":"n","d":"De-boned fish strips, breaded or battered with mustard sauce and deep fried along with french fries, served with starter sauce.","s":"Continental"},{"n":"Chicken Nuggets/Cheese","p":["239","249"],"t":"n","d":"De-boned seasoned chicken breaded/battered, then deep fried/topped with cheese.","s":"Continental"},{"n":"Crispy Corn","p":["209"],"t":"v","d":"Golden-fried sweet corn tossed with spices and herbs—crispy, crunchy, and irresistibly addictive.","s":"Chinese"},{"n":"Honey Chilli Potato","p":["219"],"t":"v","d":"Deep fried potato wedges tossed with honey, capsicum, onion, Red chili sauce & seasoning.","s":"Chinese"},{"n":"Chilli Gobi/Mushroom/ Baby Corn","p":["209","219","219"],"t":"v","d":"Crispy, golden-fried bites of your choice - Gobi, Mushroom, or Babycorn - tossed in a spicy Indo-Chinese sauce with garlic, onions, and capsicum. Bursting with bold flavors, perfectly tangy, and irresistibly crunchy.","s":"Chinese","g":["Spicy"]},{"n":"Chilli Paneer","p":["229"],"t":"v","d":"Soft paneer cubes tossed in a spicy Indo-Chinese sauce with garlic, onions, and capsicum - flavorful, slightly tangy, and perfectly coated for a delicious bite.","s":"Chinese","g":["Spicy"]},{"n":"Gobi/Mushroom/Baby Corn Manchurian","p":["209","219","219"],"t":"v","d":"Crispy fried gobi, mushroom, or baby corn tossed in a rich, tangy Manchurian sauce with garlic, ginger, and spring onions—bold, savory, and irresistibly flavorful.","s":"Chinese"},{"n":"Sesame Baby Corn/Mushroom/Paneer","p":["219","219","229"],"t":"v","d":"Crispy baby corn, mushroom, or paneer tossed in a mildly sweet and savory sesame sauce, infused with garlic and topped with toasted sesame seeds—rich, nutty, and deliciously glazed.","s":"Chinese"},{"n":"Chilli Egg/Chicken","p":["229","269"],"t":"n","d":"Boiled egg pieces stir-fried in a spicy Indo-Chinese sauce with garlic, onions, and capsicum—bold, tangy, and full of flavor.","s":"Chinese","g":["Spicy"]},{"n":"Egg Nut Crush","p":["229"],"t":"n","d":"Crispy egg pieces tossed with crunchy nuts in a mildly sweet and savory sauce—rich, nutty, and flavorful.","s":"Chinese"},{"n":"Kun Pao Chicken","p":["289"],"t":"n","d":"Diced chicken stir-fried with peanuts, dry red chilies, and veggies in a bold, spicy-sweet sauce.","s":"Chinese"},{"n":"Dragon Chicken","p":["249"],"t":"n","d":"Crispy chicken strips tossed in a fiery red sauce with garlic and chilies—spicy, tangy, and addictive.","s":"Chinese"},{"n":"Lemon Chicken","p":["249"],"t":"n","d":"Juicy chicken in a light, zesty lemon sauce—refreshing, mildly tangy, and flavorful.","s":"Chinese"},{"n":"Schezwan Chicken","p":["249"],"t":"n","d":"Chicken cooked in a hot and spicy Schezwan sauce with garlic and chilies—fiery and bold.","s":"Chinese"},{"n":"Butter Garlic Chicken","p":["249"],"t":"n","d":"Tender chicken sauted in rich butter and garlic—simple, aromatic, and delicious.","s":"Chinese"},{"n":"Chicken Nut Crush","p":["249"],"t":"n","d":"Crispy chicken tossed with roasted nuts in a sweet and savory glaze—crunchy and flavorful.","s":"Chinese"},{"n":"Sesame Chicken","p":["249"],"t":"n","d":"Crispy chicken coated in a sweet and savory sesame sauce, topped with toasted seeds—rich and nutty.","s":"Chinese"},{"n":"Chilli Prawns","p":["299"],"t":"n","d":"Juicy prawns stir-fried in a spicy Indo-Chinese sauce with garlic, onions, and capsicum—hot and tangy.","s":"Chinese","g":["Spicy"]},{"n":"ButterGarlic Prawns","p":["299"],"t":"n","d":"Prawns tossed in flavorful butter garlic.","s":"Chinese"},{"n":"Burnt Garlic Prawns","p":["299"],"t":"n","d":"Prawns tossed in flavorful burnt garlic.","s":"Chinese","g":["Must Try"]},{"n":"Guntur Mushroom / Baby Corn / Panner","p":["219","219","229"],"t":"v","d":"Spicy Guntur-style dish tossed in fiery chili masala—bold, hot, and full of flavor.","s":"Indian","g":["Spicy"]},{"n":"8 to 8 Mushroom / Paneer / Chicken","p":["219","229","249"],"t":"b","d":"Crispy bites tossed in a signature spicy sauce—flavorful, crunchy, and addictive.","s":"Indian"},{"n":"Paneer 65 / Chicken 65","p":["229","249"],"t":"b","d":"Deep-fried paneer or chicken in a spicy, tangy marinade—crispy and classic.","s":"Indian"},{"n":"Coriander Chicken","p":["249"],"t":"n","d":"Tender chicken cooked with fresh coriander paste—herby, flavorful, and mildly spiced.","s":"Indian","g":["Most Ordered"]},{"n":"Guntur Chicken / Prawns","p":["249","289"],"t":"n","d":"Juicy chicken or prawns cooked in authentic Guntur spices—intensely spicy and aromatic.","s":"Indian","g":["Spicy","Most Ordered"]},{"n":"Pepper Chicken","p":["259"],"t":"n","d":"Chicken sautéed with crushed black pepper and spices—warm, spicy, and aromatic.","s":"Indian","g":["Spicy"]},{"n":"Appollo Fish","p":["299"],"t":"n","d":"Crispy fried fish tossed in a spicy, tangy sauce with curry leaves—South Indian favorite.","s":"Indian"}]},{"id":"omlettes","name":"Omlettes","items":[{"n":"Classic Omlette","p":["129"],"t":"n","d":"Simple, fluffy omelette seasoned to perfection—timeless and satisfying."}]},{"id":"pasta","name":"Pasta","items":[{"n":"Alfredo Pasta Veg/Non-Veg","p":["299","349"],"t":"b","d":"Creamy white sauce pasta tossed with veggies or chicken—rich, smooth, and comforting.","g":["Most Ordered"]},{"n":"Arabiata Pasta Veg/Non-Veg","p":["299","349"],"t":"b","d":"Pasta in a spicy tomato-based sauce with herbs—tangy, bold, and flavorful."},{"n":"Mixed Sauce Pasta","p":["329","359"],"t":"b","d":"A perfect blend of creamy white and tangy red sauces—rich, balanced, and delicious.","g":["Most Ordered"]},{"n":"Mixed Meat Pasta","p":["399"],"t":"n","d":"Loaded pasta with a mix of meats in a flavorful sauce—hearty and satisfying."},{"n":"Sea Food Pasta","p":["399"],"t":"n","d":"Pasta tossed with fresh seafood in a savory, aromatic sauce—rich and indulgent."}]},{"id":"pizza","name":"Pizza","items":[{"n":"Margherita Pizza","p":["259"],"t":"v","d":"Classic pizza topped with fresh tomato sauce, mozzarella, and basil simple, cheesy, and timeless."},{"n":"Mexican Pizza","p":["289"],"t":"v","d":"Topped with jalapeños, Sweet Corn, and zesty sauces—spicy, tangy, and full of kick."},{"n":"Fresh Farm Pizza","p":["299"],"t":"v","d":"A colorful mix of fresh veggies like onions, capsicum, tomatoes, and corn—light, crunchy, and wholesome.","g":["Most Ordered"]},{"n":"Magic Mushroom Pizza","p":["309"],"t":"v","d":"Generously topped with sautéed mushrooms, herbs, and cheese—earthy, creamy, and delicious.","g":["Must Try"]},{"n":"Paneer Tikka Pizza","p":["349"],"t":"v","d":"Loaded with spicy paneer tikka, onions, and capsicum on a cheesy base—smoky, spicy, and flavorful.","g":["Must Try"]},{"n":"Peri Peri Chicken Pizza","p":["349"],"t":"n","d":"Juicy chicken chunks tossed in peri peri spice with veggies and cheese—fiery, smoky, and bold.","g":["Most Ordered"]},{"n":"Chicken Tikka Pizza","p":["349"],"t":"n","d":"Flavorful chicken tikka pieces with onions and capsicum—rich, spicy, and desi-style delight.","g":["Must Try"]},{"n":"Barbeque Chicken Pizza","p":["349"],"t":"n","d":"Smoky BBQ chicken with tangy sauce and melted cheese—sweet, smoky, and irresistible.","g":["Must Try"]},{"n":"Seafood Pizza","p":["379"],"t":"n","d":"Topped with fresh seafood, herbs, and cheese—savory, aromatic, and indulgent."},{"n":"All meat Pizza","p":["399"],"t":"n","d":"Loaded with a variety of meats for a hearty bite—rich, juicy, and packed with flavor."}]},{"id":"burger","name":"Burger","items":[{"n":"Veg Burger/Veg Cheese Burger","p":["199","209"],"t":"v","d":"Crispy veg patty with fresh veggies and sauces, topped with cheese (optional)—light, crunchy, and satisfying."},{"n":"Paneer Tikka Burger","p":["239"],"t":"v","d":"Spicy paneer tikka patty with onions, lettuce, and creamy sauces—smoky, juicy, and flavorful."},{"n":"Chicken Burger","p":["239"],"t":"n","d":"Juicy chicken patty with fresh veggies and classic sauces—simple, tasty, and filling."},{"n":"Chicken Cheese Burger","p":["249"],"t":"n","d":"Tender chicken patty layered with melted cheese and sauces—creamy, juicy, and delicious."},{"n":"Chicken Tikka Burger","p":["249"],"t":"n","d":"Flavorful chicken tikka patty with onions and tangy sauces—spicy, smoky, and rich."},{"n":"Crispy Fried Chicken Burger","p":["259"],"t":"n","d":"Golden-fried crispy chicken with lettuce and mayo—crunchy, juicy, and indulgent."},{"n":"Chiken Egg Panatic Burger","p":["289"],"t":"n","d":"Loaded burger with juicy chicken patty, fried egg, and rich sauces—hearty, indulgent, and protein-packed."}]},{"id":"sandwich","name":"Sandwich","items":[{"n":"Veg Grill/Mexican Sandwich","p":["209","229"],"t":"v","d":"Loaded with fresh veggies, cheese, and flavorful sauces—grilled to perfection, crunchy and tasty."},{"n":"Paneer Tikka Sandwich","p":["239"],"t":"v","d":"Spicy paneer tikka with onions and capsicum, layered with sauces—smoky, cheesy, and delicious."},{"n":"Chicken Grill/Mexican Sandwich","p":["249","259"],"t":"n","d":"Juicy chicken with veggies and zesty sauces—grilled, flavorful, and satisfying."},{"n":"Peri Peri Chicken Grill Sandwich","p":["259"],"t":"n","d":"Grilled chicken tossed in peri peri spices with cheese and veggies—spicy, smoky, and bold."},{"n":"Chicken Tikka Sandwich","p":["259"],"t":"n","d":"Tender chicken tikka with onions and creamy sauces—rich, spicy, and flavorful."},{"n":"Egg Mayo Sandwich","p":["239"],"t":"n","d":"Soft bread filled with creamy egg mayo—smooth, light, and comforting."},{"n":"Tandoori Grill Chicken Sandwich","p":["279"],"t":"n","d":"Tandoori-spiced grilled chicken with veggies and sauces—smoky, juicy, and delicious."}]},{"id":"main-course","name":"Main Course","items":[{"n":"Burnt Garlic Fried Rice Veg/Non-Veg","p":["239","259"],"t":"b","d":"Aromatic rice stir-fried with crispy burnt garlic—simple, smoky, and flavorful."},{"n":"Mixed All Meat Fried Rice","p":["299"],"t":"n","d":"Rice tossed with assorted meats and sauces—rich, filling, and delicious."},{"n":"Chicken Fried Rice","p":["249"],"t":"n","d":"Classic fried rice with tender chicken and veggies—flavorful and satisfying."},{"n":"Veg Fried Rice","p":["219"],"t":"v","d":"Stir-fried rice with fresh vegetables and light seasoning—simple and tasty."},{"n":"Dragon Fried Rice Veg / Non-Veg","p":["219","249"],"t":"b","d":"Spicy rice tossed in a fiery dragon sauce—bold, hot, and flavorful."},{"n":"Schezwan Fried Rice Veg/Non-Veg","p":["219","249"],"t":"b","d":"Rice cooked with spicy Schezwan sauce—fiery, tangy, and aromatic.","g":["Spicy"]},{"n":"Prawns Fried Rice / Schezwan","p":["289","299"],"t":"n","d":"Rice cooked with spicy Schezwan sauce—fiery, tangy, and aromatic."},{"n":"Veg / Egg / Chicken Chowmein","p":["229","249","269"],"t":"b","d":"Stir-fried noodles with veggies, egg, or chicken—savory and street-style favorite.","g":["Spicy"]},{"n":"Veg /Egg/Chicken Noodles","p":["229","249","269"],"t":"b","d":"Classic noodles tossed with sauces and your choice of add-ons—flavorful and satisfying."},{"n":"Chilli Garlic Fried Rice Veg/Non-Veg","p":["239","259"],"t":"b","d":"Rice tossed with chili, garlic, and sauces—spicy, aromatic, and delicious.","g":["Spicy"]},{"n":"Butter Garllic Fried Rice Veg//Non-Veg","p":["239","259"],"t":"b","d":"Rice sautéed in butter and garlic—rich, fragrant, and comforting."},{"n":"Flashman Fried Rice Non-Veg","p":["289"],"t":"n","d":"Spicy wok-tossed rice & noodles with egg, chicken & fresh onion crunch.","g":["Spicy"]}]},{"id":"beverages","name":"Beverages","items":[{"n":"Hot Coffe","p":["109"],"t":"v","d":"Freshly brewed classic coffee—rich, warm, and refreshing."},{"n":"Cold Coffee","p":["179"],"t":"v","d":"Chilled coffee blended with milk—smooth and refreshing."},{"n":"Chocolate Cold Coffee","p":["199"],"t":"v","d":"Cold coffee with rich chocolate flavor—sweet and creamy."},{"n":"Hazzlenut Cold Coffee","p":["209"],"t":"v","d":"Cold coffee infused with hazelnut flavor—nutty and aromatic."},{"n":"Irish Cold Coffee","p":["209"],"t":"v","d":"Chilled coffee with a hint of Irish flavor—smooth and indulgent."}]},{"id":"milk-shakes","name":"Milk Shakes","items":[{"n":"Oreo Milk Shake","p":["169"],"t":"v","d":"Creamy milkshake blended with Oreo cookies—rich and chocolaty."},{"n":"Kit Kat Milk Shake","p":["169"],"t":"v","d":"Delicious shake with crunchy KitKat—chocolatey and fun."},{"n":"Vanila Milk Shake","p":["169"],"t":"v","d":"Classic vanilla-flavored creamy shake—smooth and refreshing."},{"n":"Chocolate Milk Shake","p":["169"],"t":"v","d":"Rich chocolate blended with milk—thick, creamy, and satisfying."},{"n":"Choco Brownie Milk Shake","p":["169"],"t":"v","d":"Loaded with brownie chunks and chocolate—decadent and indulgent."},{"n":"Strawberry Milk Shake","p":["169"],"t":"v","d":"Fresh strawberry flavor blended into a creamy shake—sweet and fruity."}]},{"id":"mojitos","name":"Mojitos","items":[{"n":"Virgin Mojito","p":["169"],"t":"v","d":"A refreshing blend of mint, lime, and soda."},{"n":"Mint Mojito","p":["169"],"t":"v","d":"Extra minty twist with fresh lime and soda—crisp, refreshing, and aromatic."},{"n":"Kala Jamoon Mojito","p":["169"],"t":"v","d":"Fusion drink with juicy kala jamun and mint—sweet, tangy, and unique"},{"n":"Lemon Curacao Mojito","p":["169"],"t":"v","d":"Zesty lemon with a hint of curaçao flavor—citrusy, vibrant, and refreshing."},{"n":"Blue Curacao Mojito","p":["169"],"t":"v","d":"A cool blend of mint, lime, and blue curaçao—refreshing with a citrus twist"}]},{"id":"iced-teas","name":"Iced Teas","items":[{"n":"Passion Fruit Iced Tea","p":["159"],"t":"v","d":"Iced tea infused with passion fruit—tangy, fruity, and refreshing."},{"n":"Lemon Mint Iced Tea","p":["159"],"t":"v","d":"Refreshing iced tea with lemon and mint—light, cool, and zesty."},{"n":"Lemon Iced Tea","p":["159"],"t":"v","d":"Classic iced tea with a splash of lemon—crisp and refreshing."},{"n":"Peach Iced Tea","p":["159"],"t":"v","d":"Smooth iced tea with sweet peach flavor—fruity and refreshing."}]},{"id":"desserts","name":"Desserts","items":[{"n":"Ice Cream","p":["99"],"t":"v","d":"Two scoops of your choice—Vanilla, Chocolate, or Strawberry—creamy, smooth, and the perfect sweet treat."},{"n":"Choco Vanilla Ice Cream","p":["99"],"t":"v","d":"A perfect duo of chocolate and vanilla scoops, drizzled with rich chocolate sauce—creamy, smooth, and indulgently sweet."},{"n":"Brownie Ice Cream","p":["139"],"t":"v","d":"Warm, fudgy brownie topped with a scoop of vanilla ice cream, drizzled with rich chocolate sauce—gooey, creamy, and indulgent."}]},{"id":"combos","name":"Combos","items":[{"n":"Kung Pao Paneer/Chicken + Fried Rice","p":["319","379"],"t":"b","d":"Spicy-sweet Kung Pao tossed with peanuts and veggies, served with flavorful fried rice—a perfect balance of heat and crunch."},{"n":"Butter Garlic Paneer/Chicken + Fried Rice","p":["319","379"],"t":"b","d":"Rich butter garlic tossed paneer or chicken paired with aromatic fried rice—creamy, comforting, and satisfying."},{"n":"Chilli Paneer/Chicken + Fried Rice","p":["319","379"],"t":"b","d":"Spicy Indo-Chinese chilli tossed paneer or chicken served with fried rice—bold, tangy, and flavorful.","g":["Spicy"]},{"n":"Guntur Paneer/Chicken + Fried Rice","p":["319","379"],"t":"b","d":"Fiery Guntur-style paneer or chicken with signature spices, paired with fried rice—hot, spicy, and aromatic.","g":["Spicy"]},{"n":"Lemon Chicken + Fried Rice","p":["379"],"t":"n","d":"Zesty lemon-flavored chicken served with savory fried rice—light, tangy, and refreshing."}]}]</script>
 <script>
@@ -159,9 +193,17 @@ footer a{color:var(--ink)}
 
   const MK = {v: '<span class="mk" role="img" aria-label="Vegetarian"></span>', n: '<span class="mk n" role="img" aria-label="Non-vegetarian"></span>'};
   const marks = t => t === "b" ? `<span class="mks">${MK.v}${MK.n}</span>` : MK[t];
-  const price = p => p.filter(x => /\d/.test(x)).map(x => `₹${esc(x)}`).join(" / ");
+  const price = p => p.filter(x => /\d/.test(x)).map(esc).join(" / ");
+  const isStar = i => (i.g || []).some(g => /must try|most ordered/i.test(g));
   const tag = g => g.toLowerCase() === "spicy" ? `<span class="tag hot">Spicy</span>` : `<span class="tag">${esc(g)}</span>`;
 
+  /* Menu engineering: within each sub-category, highlighted dishes (Must Try / Most Ordered) come first and sit in a box;
+     prices have no currency sign, no dotted leaders and no price column, and follow the description. */
+  function order(items) {
+    const subs = [...new Set(items.map(i => i.s || ""))];
+    return items.map((i, k) => [i, k]).sort((a, b) =>
+      subs.indexOf(a[0].s || "") - subs.indexOf(b[0].s || "") || (isStar(b[0]) - isStar(a[0])) || a[1] - b[1]).map(x => x[0]);
+  }
   function render() {
     const term = q.value.trim().toLowerCase();
     const secs = MENU.map(s => ({...s, items: s.items.filter(i =>
@@ -171,10 +213,10 @@ footer a{color:var(--ink)}
     chips.innerHTML = secs.map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.name)}</a>`).join("");
     list.innerHTML = secs.length ? secs.map(s => {
       let last = null;
-      return `<section id="${esc(s.id)}"><h2>${esc(s.name)} <small>${s.items.length} ${s.items.length === 1 ? "dish" : "dishes"}</small></h2><ul>${
-        s.items.map(i => { const hd = i.s && i.s !== last ? `<li class="sub">${esc(i.s)}</li>` : ""; last = i.s;
-          return `${hd}<li><div class="row">${marks(i.t)}<span class="nm">${esc(i.n)}</span><span class="dots"></span><span class="pr">${price(i.p)}</span></div>${
-            i.g ? `<div class="tags">${i.g.map(tag).join("")}</div>` : ""}${i.d ? `<p class="ds">${esc(i.d)}</p>` : ""}</li>`; }).join("")
+      return `<section id="${esc(s.id)}"><h2>${esc(s.name)}<small>${s.items.length} ${s.items.length === 1 ? "dish" : "dishes"}</small></h2><ul>${
+        order(s.items).map(i => { const hd = i.s && i.s !== last ? `<li class="sub">${esc(i.s)}</li>` : ""; last = i.s;
+          return `${hd}<li${isStar(i) ? ' class="star"' : ""}><div class="row">${marks(i.t)}<span class="nm">${esc(i.n)}</span></div>${
+            i.g ? `<div class="tags">${i.g.map(tag).join("")}</div>` : ""}<p class="ds">${i.d ? esc(i.d) : ""}<span class="pr">${price(i.p)}</span></p></li>`; }).join("")
       }</ul></section>`; }).join("")
       : `<p class="empty">No dishes match. Try another word${vegOnly ? " or turn off Veg only" : ""}.</p>`;
     watch();
@@ -207,6 +249,22 @@ footer a{color:var(--ink)}
     render();
   });
 
+  function setOpen(v) {
+    const m = String(v).match(/(\d{1,2}):(\d{2})\s*(AM|PM)\s*TO\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!m) { hrs.textContent = v; return; }
+    const mins = (h, mm, ap) => (+h % 12 + (ap.toUpperCase() === "PM" ? 12 : 0)) * 60 + +mm;
+    const a = mins(m[1], m[2], m[3]), b = mins(m[4], m[5], m[6]);
+    const fmt = (h, mm, ap) => `${+h}:${mm} ${ap.toUpperCase()}`;
+    let now = -1;
+    try { const p = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false}).formatToParts(new Date());
+      now = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; } catch (e) {}
+    if (now < 0) { hrs.textContent = `Open daily, ${fmt(m[1],m[2],m[3])} to ${fmt(m[4],m[5],m[6])}`; return; }
+    const on = now >= a && now < b;
+    document.getElementById("open").classList.toggle("on", on);
+    hrs.textContent = on ? `Open now, until ${fmt(m[4],m[5],m[6])}` : `Closed now, opens ${fmt(m[1],m[2],m[3])}`;
+  }
+  setOpen("10:30 AM TO 10:30 PM");
+
   const get = name => fetch(csvUrl(name), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseCSV);
 
   async function load() {
@@ -219,7 +277,7 @@ footer a{color:var(--ink)}
       src.textContent = "Couldn't reach the live menu, so this is a saved copy. Prices may have changed.";
     }
     render();
-    get("Timings ").then(r => { const t = r.find(x => x.Value); if (t) hrs.textContent = `Open ${t.Label.toLowerCase()}, ${t.Value.replace(/ TO /i, " to ")}`; }).catch(() => {});
+    get("Timings ").then(r => { const t = r.find(x => x.Value); if (t) setOpen(t.Value); }).catch(() => {});
     get("Highlights").then(r => { const h = r.filter(x => (x.Status || "").toLowerCase() === "on" && x.Text).map(x => x.Text);
       hl.textContent = h.join("  ·  "); hl.hidden = !h.length; }).catch(() => {});
   }

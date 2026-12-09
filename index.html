@@ -2,116 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Svaasa Rooftop Cafe</title>
-<meta name="claude:search" content="A mobile landing page for a rooftop cafe that guests open by tapping an NFC tag at their table. It shows the cafe's monkey logo over a small rooftop skyline with string lights, and three large buttons for the menu, a feedback form and Instagram. Black and white with a banana-yellow accent, like a cafe table card or link-in-bio page.">
+<meta name="claude:search" content="A mobile landing page for a rooftop cafe that guests open by tapping an NFC tag at their table. An illustrated rooftop at sunset, with a city skyline, swaying string lights and a cafe table, carries the cafe's monkey logo on a hanging sign; below, large buttons open the menu, a feedback form and Instagram. Warm marigold and coral sky over a charcoal rooftop deck, like a link-in-bio page or table tent card.">
+<meta name="theme-color" content="#ff9a3c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a friendly table card, quick to use with one thumb
-   IDEA the cafe's own signboard hung on a rooftop railing at dusk
-   PICTURE logo on a white sign above a black rooftop skyline with string lights
-   COLOUR white ground, logo black, banana yellow accent (a guess from the monkey mascot)
-   TYPE Teko for blocky headings like the logo, Open Sans like "Rooftop Cafe"
-   LAYOUT one column, max 480px: sign, skyline, three big buttons, small footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f3f3f3);--soft:light-dark(#5c5c5c,#b5b5b5);--sky:light-dark(#fff4cc,#1b1a14);--btn:light-dark(#111111,#232323);--edge:light-dark(#111111,#4a4a4a);--btnink:#ffffff;--acc:#ffcc1a;--line:light-dark(#e6e6e6,#2a2a2a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: a warm welcome at the table, quick for one thumb
+   IDEA the rooftop itself at golden hour: the cafe sign hangs from the string lights
+   PICTURE layered sunset skyline, string lights, railing, potted palm and a cafe table, logo sign swinging gently
+   COLOUR one fixed dusk world: marigold to coral sky, charcoal deck #161412, cream cards, marigold accent
+   TYPE Teko (blocky like the logo) for headings and button names, Open Sans for text
+   LAYOUT one column up to 520px: scene ~55% of the phone screen, then the deck holding the three buttons and hours */
+:root{color-scheme:dark;--deck:#161412;--deck2:#211d1a;--cream:#fff6e6;--ink:#1a1512;--gold:#ffb627;--coral:#ff6b3d;--soft:#c9bba8;--line:#3a332d}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:480px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));min-height:100svh;display:flex;flex-direction:column}
-.scene{position:relative;background:var(--sky);border-radius:22px;overflow:hidden;padding:22px 18px 0}
-.sign{position:relative;z-index:2;background:#fff;border-radius:16px;padding:14px 14px 12px;box-shadow:0 2px 0 rgba(0,0,0,.08);border:2px solid #111}
-.sign img{display:block;width:100%;height:auto}
-.hooks{position:absolute;z-index:1;top:0;left:0;right:0;height:26px}
-.sky{display:block;width:100%;height:120px;margin-top:-18px}
-h1{font:600 clamp(32px,9vw,40px)/1.05 Teko,"Arial Narrow",sans-serif;letter-spacing:.01em;margin:24px 0 4px;text-wrap:balance}
-.lede{margin:0 0 18px;color:var(--soft)}
-nav{display:grid;gap:14px}
-.b{display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 18px;border-radius:18px;background:var(--btn);color:var(--btnink);text-decoration:none;border:2px solid var(--edge);transition:transform .12s ease,background .12s ease}
-.b:active{transform:scale(.98)}
-.b:hover{background:light-dark(#2a2a2a,#2e2e2e)}
-.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.b.main{background:var(--acc);color:#111;border-color:#111}
-.b.main:hover{background:#ffd84d}
-.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
-.main .ic{background:rgba(0,0,0,.1)}
+html,body{margin:0;height:100%}
+body{background:var(--deck);color:var(--cream);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.page{min-height:100%;background:radial-gradient(70% 55% at 50% 0,#ff9a3c,rgba(255,107,61,.35) 55%,transparent 80%) no-repeat,var(--deck)}
+@media(min-width:560px){.col{box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+.col{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--deck)}
+.scene{position:relative;aspect-ratio:400/430;max-height:62svh;width:100%;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sign{position:absolute;left:50%;top:13%;width:min(74%,330px);transform:translateX(-50%);transform-origin:50% -40px;animation:sway 5s ease-in-out infinite alternate;z-index:2}
+.sign::before,.sign::after{content:"";position:absolute;top:-34px;width:2px;height:36px;background:#2a211b}
+.sign::before{left:16%}
+.sign::after{right:16%}
+.board{background:#fff;border:3px solid #111;border-radius:16px;padding:10px 12px 8px;box-shadow:0 10px 0 -4px rgba(0,0,0,.25),0 18px 30px rgba(60,20,0,.35)}
+.board img{display:block;width:100%;height:auto}
+@keyframes sway{from{transform:translateX(-50%) rotate(-1.4deg)}to{transform:translateX(-50%) rotate(1.4deg)}}
+.deck{position:relative;flex:1;padding:4px max(18px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(120% 60% at 50% 0,rgba(255,154,60,.14),transparent 70%),var(--deck)}
+h1{font:600 clamp(36px,10vw,46px)/1.02 Teko,"Arial Narrow",sans-serif;letter-spacing:.005em;margin:14px 0 6px;color:var(--cream);text-wrap:balance}
+h1 span{color:var(--gold)}
+.lede{margin:0 0 20px;color:var(--soft);font-size:16px}
+.open{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 12px 6px 10px;border-radius:999px;background:var(--deck2);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--cream);white-space:nowrap}
+.open i{width:9px;height:9px;border-radius:50%;background:#8a8a8a;flex:none}
+.open.on i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.b{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;text-decoration:none;color:var(--ink);background:var(--cream);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s ease,box-shadow .12s ease;min-height:92px}
+.b:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.b:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.b.menu{grid-column:1/-1;min-height:112px;padding:18px 20px;background:linear-gradient(135deg,var(--gold),#ff8a2b);overflow:hidden}
+.b.menu::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.18)}
+.b.small{flex-direction:column;align-items:flex-start;gap:10px}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--cream)}
+.menu .ic{width:56px;height:56px;border-radius:16px}
 .ic svg{width:26px;height:26px}
-.t{flex:1;display:flex;flex-direction:column;line-height:1.2}
-.t strong{font:600 28px/1 Teko,"Arial Narrow",sans-serif;letter-spacing:.02em}
-.t span{font-size:14px;opacity:.85}
-.arr{flex:none;width:22px;height:22px;opacity:.8}
-footer{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;color:var(--soft)}
-.note{margin:16px 0 0;padding:10px 12px;border:1px dashed var(--soft);border-radius:12px;font-size:13px;color:var(--soft)}
-.note[hidden]{display:none}
-.bulb{animation:glow 2.4s ease-in-out infinite alternate}
-.bulb:nth-of-type(2n){animation-delay:1.2s}
-@keyframes glow{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.bulb{animation:none}.b{transition:none}}
+.ig .ic{background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4);color:#fff}
+.t{display:flex;flex-direction:column;line-height:1.2;position:relative;z-index:1}
+.t strong{font:600 30px/.95 Teko,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.menu .t{flex:1}
+.menu .t strong{font-size:clamp(30px,8.6vw,38px)}
+.t span{font-size:14px;color:#5a4a3c;margin-top:2px}
+.menu .t span{color:#4a2a0c;font-weight:600}
+.go{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold);position:relative;z-index:1}
+.go svg{width:20px;height:20px}
+footer{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:13px;color:var(--soft)}
+footer a{color:var(--cream);text-decoration:none;font-weight:600}
+.bulb{animation:glow 2.2s ease-in-out infinite alternate}
+.bulb:nth-child(3n){animation-delay:.7s}
+.bulb:nth-child(3n+1){animation-delay:1.4s}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+@media (max-width:340px){nav{grid-template-columns:minmax(0,1fr)}.b.small{flex-direction:row;align-items:center}}
+@media (prefers-reduced-motion:reduce){.sign,.bulb{animation:none}.b{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="scene" aria-label="Svaasa Rooftop Cafe">
-    <div class="sign"><img src="logo.png" alt="Svaasa Rooftop Cafe logo: a laughing monkey beside the name"></div>
-    <svg class="sky" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><radialGradient id="g"><stop offset="0" stop-color="#ffcc1a"/><stop offset="1" stop-color="#ffcc1a" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="300" cy="78" r="46" fill="url(#g)" opacity=".7"/>
-      <circle cx="300" cy="78" r="18" fill="#ffcc1a"/>
-      <path d="M0 120V84h22v-14h18v14h16V62h26v58zM82 120V74h14V56h20v18h12v46zM128 120V90h30V66h8v-8h10v8h8v54zM184 120V78h34v42zM218 120V60h22v-10h14v10h12v60zM266 120V86h40v34zM306 120V70h18V52h24v18h16v50zM364 120V80h36v40z" fill="#111"/>
-      <g fill="#ffcc1a" opacity=".85"><rect x="64" y="72" width="5" height="6"/><rect x="104" y="64" width="5" height="6"/><rect x="236" y="70" width="5" height="6"/><rect x="246" y="86" width="5" height="6"/><rect x="330" y="62" width="5" height="6"/><rect x="380" y="92" width="5" height="6"/></g>
-      <path d="M0 26 Q100 58 200 26 T400 26" fill="none" stroke="#111" stroke-width="1.5"/>
-      <g fill="#ffcc1a" stroke="#111" stroke-width="1">
-        <circle class="bulb" cx="25" cy="35" r="4.5"/><circle class="bulb" cx="62" cy="44" r="4.5"/><circle class="bulb" cx="100" cy="42" r="4.5"/><circle class="bulb" cx="140" cy="35" r="4.5"/><circle class="bulb" cx="178" cy="28" r="4.5"/><circle class="bulb" cx="222" cy="25" r="4.5"/><circle class="bulb" cx="262" cy="18" r="4.5"/><circle class="bulb" cx="300" cy="11" r="4.5"/><circle class="bulb" cx="340" cy="12" r="4.5"/><circle class="bulb" cx="378" cy="20" r="4.5"/>
+<div class="page"><div class="col">
+  <header class="scene" aria-label="Svaasa Rooftop Cafe at sunset">
+    <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ffa149"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a211b"/><stop offset="1" stop-color="#161412"/></linearGradient>
+        <g id="bird"><path d="M0 0q4-4 8 0q4-4 8 0" fill="none" stroke="#7a3a1a" stroke-width="1.6" stroke-linecap="round"/></g>
+      </defs>
+      <rect width="400" height="430" fill="url(#sky)"/>
+      <circle cx="300" cy="262" r="120" fill="url(#sun)"/>
+      <circle cx="300" cy="262" r="40" fill="#fff0c2"/>
+      <use href="#bird" x="70" y="250"/><use href="#bird" x="92" y="238" transform="scale(1)"/><use href="#bird" x="250" y="205"/>
+      <!-- far skyline -->
+      <path d="M0 330V292h18v-10h14v10h20v-22h12v-8h6v8h12v34h16v-26h22v-14h10v14h18v38h14v-20h26v-30h8v-12h4v12h8v30h20v26h16v-34h30v20h12v-28h18v28h22v18h22v-24h20v40z" fill="#e8743f" opacity=".75"/>
+      <!-- mid skyline with dome and minaret -->
+      <path d="M0 360v-40h26v-18h22v58zM48 360v-30h10q14-30 28 0h10v30zM96 360v-52h30v52zM126 360v-36h8v-46h6v-10l3-8 3 8v10h6v46h8v36zM160 360v-24h40v24zM200 360v-58h12v-12h20v12h12v58zM244 360v-30h36v30zM280 360v-48h28v48zM308 360v-26h10q16-34 32 0h10v26zM360 360v-44h40v44z" fill="#a8452a"/>
+      <g fill="#ffd27a" opacity=".8"><rect x="104" y="318" width="5" height="6"/><rect x="114" y="332" width="5" height="6"/><rect x="208" y="312" width="5" height="6"/><rect x="226" y="326" width="5" height="6"/><rect x="288" y="322" width="5" height="6"/><rect x="372" y="330" width="5" height="6"/><rect x="384" y="344" width="5" height="6"/><rect x="34" y="330" width="5" height="6"/></g>
+      <!-- string lights -->
+      <path d="M-10 24 Q100 92 200 40 T410 30" fill="none" stroke="#2a211b" stroke-width="2"/>
+      <g fill="#fff1b8" stroke="#2a211b" stroke-width="1">
+        <circle class="bulb" cx="12" cy="36" r="5"/><circle class="bulb" cx="40" cy="50" r="5"/><circle class="bulb" cx="70" cy="60" r="5"/><circle class="bulb" cx="100" cy="64" r="5"/><circle class="bulb" cx="132" cy="62" r="5"/><circle class="bulb" cx="164" cy="54" r="5"/><circle class="bulb" cx="196" cy="42" r="5"/><circle class="bulb" cx="230" cy="32" r="5"/><circle class="bulb" cx="264" cy="26" r="5"/><circle class="bulb" cx="298" cy="24" r="5"/><circle class="bulb" cx="334" cy="26" r="5"/><circle class="bulb" cx="368" cy="29" r="5"/><circle class="bulb" cx="396" cy="31" r="5"/>
       </g>
-      <rect x="0" y="112" width="400" height="8" fill="#111"/>
+      <!-- rooftop parapet and railing -->
+      <rect x="0" y="360" width="400" height="70" fill="url(#deck)"/>
+      <rect x="0" y="356" width="400" height="8" fill="#3a2e26"/>
+      <g stroke="#2a211b" stroke-width="3"><path d="M0 318H400"/><path d="M8 318v40M48 318v40M88 318v40M128 318v40M168 318v40M208 318v40M248 318v40M288 318v40M328 318v40M368 318v40" stroke-width="2.5"/></g>
+      <path d="M0 318H400" stroke="#ffb86b" stroke-width="1" opacity=".5"/>
+      <!-- potted palm left -->
+      <g transform="translate(20 300)">
+        <path d="M24 36 Q20 0 4 -20 M24 36 Q26 -6 48 -22 M24 36 Q14 4 -8 0 M24 36 Q34 2 58 2 M24 36 Q24 -10 26 -34" stroke="#1d3a26" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M24 36 Q20 0 4 -20 M24 36 Q26 -6 48 -22" stroke="#2f5a3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M6 36h36l-5 46H11z" fill="#8a3e22"/><path d="M6 36h36v6H6z" fill="#a8502c"/>
+      </g>
+      <!-- cafe table with umbrella right -->
+      <g transform="translate(300 268)">
+        <path d="M40 0 L-6 36 H86 Z" fill="#ffb627"/><path d="M40 0 L22 36 H58 Z" fill="#fff6e6"/><path d="M-6 36H86" stroke="#2a211b" stroke-width="3"/>
+        <path d="M40 0V128" stroke="#2a211b" stroke-width="3"/>
+        <ellipse cx="40" cy="106" rx="34" ry="7" fill="#2a211b"/><path d="M40 106v28M24 134h32" stroke="#2a211b" stroke-width="4"/>
+        <path d="M30 96h10v10H30z" fill="#fff6e6"/><path d="M40 99h3q3 0 3 3t-3 3h-3" fill="none" stroke="#fff6e6" stroke-width="1.6"/>
+        <path d="M33 92q1-4 0-7M37 92q1-4 0-7" stroke="#fff6e6" stroke-width="1" fill="none" opacity=".7"/>
+        <path d="M-14 108h16v-30" stroke="#2a211b" stroke-width="4" fill="none"/><path d="M-14 108v26M2 108v26" stroke="#2a211b" stroke-width="3"/>
+      </g>
     </svg>
+    <div class="sign"><div class="board"><img src="logo.png" alt="Svaasa Rooftop Cafe"></div></div>
   </header>
 
-  <h1>Welcome to the rooftop</h1>
-  <p class="lede">Tap below to see the menu, tell us how we did, or follow us.</p>
-
-  <nav aria-label="Quick links">
-    <a class="b main" id="menu" href="menu/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2z"/><path d="M8 8h6M8 12h6M8 16h4"/><path d="M18 7h2v14"/></svg></span>
-      <span class="t"><strong>Menu</strong><span>Food, coffee and drinks</span></span>
-      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
-    </a>
-    <a class="b" id="feedback" href="#" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
-      <span class="t"><strong>Feedback</strong><span>Rate your visit in a minute</span></span>
-      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
-    </a>
-    <a class="b" id="instagram" href="#" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-      <span class="t"><strong>Instagram</strong><span id="ighandle">@Svaasacafe</span></span>
-      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
-    </a>
-  </nav>
-
-  <p class="note" id="note">Preview only: the yellow accent is a guess.</p>
-
-  <footer>Svaasa Rooftop Cafe · Thanks for visiting</footer>
-</div>
+  <main class="deck">
+    <h1>Welcome to the <span>rooftop</span></h1>
+    <p class="open" id="open"><i></i><span id="hours">Open daily, 10:30 AM to 10:30 PM</span></p>
+    <nav aria-label="Quick links">
+      <a class="b menu" id="menu" href="menu/index.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2z"/><path d="M8 8h6M8 12h6M8 16h4"/><path d="M18 7h2v14"/></svg></span>
+        <span class="t"><strong>See the menu</strong><span>Pizzas, starters, shakes and more</span></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="b small" id="feedback" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+        <span class="t"><strong>Feedback</strong><span>Rate your visit</span></span>
+      </a>
+      <a class="b small ig" id="instagram" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <span class="t"><strong>Instagram</strong><span id="ighandle">@Svaasacafe</span></span>
+      </a>
+    </nav>
+    <footer><span>Svaasa Rooftop Cafe</span><a id="igfoot" href="#" target="_blank" rel="noopener">@Svaasacafe</a></footer>
+  </main>
+</div></div>
 <script>
 {
-  /* ===== EDIT THESE LINKS ===== (placeholders until the owner sends the real ones) */
+  /* ===== EDIT THESE LINKS ===== */
   const LINKS = {
-    menu: "menu/index.html",   // the /menu page (loads items live from the Google Sheet)
+    menu: "menu/index.html",     // the /menu page (loads items live from the Google Sheet)
     feedback: "https://app.reelo.io/l/VUeIT",
     instagram: "https://www.instagram.com/svaasacafe/",
     handle: "@Svaasacafe"
   };
-  const ids = ["menu","feedback","instagram"];
-  let missing = 0;
-  for (const id of ids) {
-    const a = document.getElementById(id);
-    if (LINKS[id]) a.href = LINKS[id];
-    else { missing++; a.addEventListener("click", e => e.preventDefault()); }
-  }
+  const OPEN = [10*60+30, 22*60+30]; // 10:30 AM to 10:30 PM, India time
+
+  document.getElementById("menu").href = LINKS.menu;
+  document.getElementById("feedback").href = LINKS.feedback;
+  document.getElementById("instagram").href = LINKS.instagram;
+  const f = document.getElementById("igfoot"); f.href = LINKS.instagram; f.textContent = LINKS.handle;
   document.getElementById("ighandle").textContent = LINKS.handle;
-  if (!missing) document.getElementById("note").hidden = true;
+
+  try {
+    const p = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false}).formatToParts(new Date());
+    const m = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
+    const on = m >= OPEN[0] && m < OPEN[1];
+    document.getElementById("open").classList.toggle("on", on);
+    document.getElementById("hours").textContent = on ? "Open now, until 10:30 PM" : "Closed now, opens 10:30 AM";
+  } catch (e) {}
 }
 </script>
 </body>
