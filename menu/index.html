@@ -55,6 +55,9 @@ h3{margin:0;font-size:20px;font-weight:700;line-height:1.2}
 .sec[hidden]{display:none}
 footer{margin:30px 0 0;padding:18px 0 calc(28px + env(safe-area-inset-bottom));border-top:1.5px solid var(--gold);font-size:13px;line-height:1.6;color:var(--muted)}
 footer strong{color:var(--ink);font-weight:500}
+.open{display:inline-flex;align-items:center;gap:6px;font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--muted);text-align:right;max-width:9.5em}
+.open i{width:8px;height:8px;border-radius:50%;background:#9a8f80;flex:none}
+.open.on i{background:#2E7D32}
 </style>
 </head>
 <body>
@@ -65,7 +68,7 @@ footer strong{color:var(--ink);font-weight:500}
       <h1>ŚVAASA</h1>
       <span class="sub">Rooftop Cafe</span>
     </div>
-    <div class="hours"><span class="sub">Open daily</span><br>10:30 am – 10:30 pm</div>
+    <div class="hours"><span class="open" id="open"><i></i><span id="openTxt">Open daily · 10:30 am – 10:30 pm</span></span></div>
   </header>
 </div>
 <nav class="bar" aria-label="Menu sections">
@@ -174,6 +177,17 @@ var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=o
     try{localStorage.setItem('svaasaMenuCSV',txt);}catch(e){}
   }).catch(function(e){ if(window.console) console.warn('Live menu unavailable, showing built-in menu:',e); });
 })();
+</script>
+<script>
+/* Open-now badge, same as the home page (India time) */
+(function(){try{
+  var OPEN=[10*60+30,22*60+30];
+  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var h=0,m=0;p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});
+  var t=h*60+m,on=t>=OPEN[0]&&t<OPEN[1];
+  document.getElementById("open").classList.toggle("on",on);
+  document.getElementById("openTxt").textContent=on?"Open now · until 10:30 pm":"Closed now · opens 10:30 am";
+}catch(e){}})();
 </script>
 </body>
 </html>
