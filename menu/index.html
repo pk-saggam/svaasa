@@ -144,6 +144,7 @@ var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=o
     });
     if(!secs) throw new Error('No available items');
     secsEl.innerHTML=secs; chipsEl.innerHTML=chips; wire();
+    if(location.hash&&!render.jumped){var t=document.getElementById(location.hash.slice(1));if(t){render.jumped=1;t.scrollIntoView();}}
   }
   function applyVeg(){
     menu.classList.toggle('veg-only',box.checked);
