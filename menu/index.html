@@ -65,7 +65,7 @@ footer strong{color:var(--ink);font-weight:500}
 <body>
 <div class="wrap">
   <header class="top">
-    <img src="../logo-mark.png" alt="Śvaasa chef monkey logo" width="60" height="60" onerror="this.style.display='none'">
+    <a href="../index.html" aria-label="Śvaasa home" style="display:flex;flex:none;border-radius:50%"><img src="../logo-mark.png" alt="Śvaasa chef monkey logo" width="60" height="60" onerror="this.style.display='none'"></a>
     <div>
       <h1>ŚVAASA</h1>
       <span class="sub">Rooftop Cafe</span>
@@ -100,7 +100,7 @@ var SHEET_ID='1_7f1OMxGIZWBQA4DMaPuhTsEn1jQA37sySNjBRq-al0';
 var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&headers=1&sheet=Menu';
 (function(){
   var menu=document.getElementById('menu'),box=document.getElementById('vegonly'),secsEl=document.getElementById('secs'),chipsEl=document.getElementById('chips'),io=null;
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sec';}
   function parseCSV(txt){
     var rows=[],row=[],f='',q=false,i,c;
