@@ -91,6 +91,10 @@ nav{display:grid;gap:12px}
 .t span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldink);margin-top:3px}
 .main .t span{color:#D9C08E}
 .arr{flex:none;width:20px;height:20px;opacity:.7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .b{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:0;padding:14px 16px}
+.pair .t strong{font-size:23px}
+.pair .t span{letter-spacing:.08em}
 .addr{margin:18px 0 0;text-align:center;font-family:Jost,system-ui,sans-serif;font-size:13px;line-height:1.5;color:var(--muted)}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;line-height:1.6;color:var(--muted)}
 footer a{color:var(--ink);text-decoration:none;font-weight:500}
@@ -115,6 +119,16 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500}
       <span class="t"><strong>Our Menu</strong><span>Food, coffee &amp; coolers</span></span>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </a>
+    <div class="pair">
+      <a class="b" id="order" href="https://www.zomato.com/bangalore/ziesta-rooftop-cafe-electronic-city-bangalore/order" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2l2 10h11l2-7H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span>
+        <span class="t"><strong>Order</strong><span>Delivery on Zomato</span></span>
+      </a>
+      <a class="b" id="takeaway" href="tel:+918143507029">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <span class="t"><strong>Takeaway</strong><span>Call to order</span></span>
+      </a>
+    </div>
     <a class="b" id="feedback" href="https://g.page/r/CTHHTpKe8yqTEAE/review" target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
       <span class="t"><strong>Review</strong><span>Rate us on Google</span></span>
@@ -140,6 +154,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500}
   /* ===== EDIT THESE LINKS ===== */
   const LINKS = {
     menu: "menu/index.html",
+    order: "https://www.zomato.com/bangalore/ziesta-rooftop-cafe-electronic-city-bangalore/order",
+    takeaway: "tel:+918143507029",
     feedback: "https://g.page/r/CTHHTpKe8yqTEAE/review",
     instagram: "https://www.instagram.com/svaasacafe/",
     directions: "https://g.page/r/CTHHTpKe8yqTEAE",
@@ -147,6 +163,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500}
   };
   const OPEN = [10*60+30, 22*60+30]; // 10:30 am to 10:30 pm, India time
   document.getElementById("menu").href = LINKS.menu;
+  document.getElementById("order").href = LINKS.order;
+  document.getElementById("takeaway").href = LINKS.takeaway;
   document.getElementById("feedback").href = LINKS.feedback;
   document.getElementById("instagram").href = LINKS.instagram;
   document.getElementById("directions").href = LINKS.directions;
