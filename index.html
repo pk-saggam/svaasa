@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Svaasa Rooftop Cafe</title>
+<meta name="description" content="Śvaasa Rooftop Cafe in Electronic City, Bengaluru. Pizza, pasta, Indo-Chinese, mojitos and shakes on the rooftop. Open daily 10:30 am – 10:30 pm.">
+<link rel="icon" type="image/png" href="/logo-mark.png">
+<link rel="apple-touch-icon" href="/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Śvaasa Rooftop Cafe">
+<meta property="og:title" content="Śvaasa Rooftop Cafe · Electronic City, Bengaluru">
+<meta property="og:description" content="Rooftop cafe in Electronic City. Pizza, pasta, Indo-Chinese, mojitos and shakes. Open daily 10:30 am – 10:30 pm.">
+<meta property="og:url" content="https://svaasa-cafe.vercel.app/">
+<meta property="og:image" content="https://svaasa-cafe.vercel.app/logo.png">
+<meta name="twitter:card" content="summary">
 <meta name="claude:search" content="The welcome page guests open by tapping an NFC tag at a rooftop cafe table. A cream paper card with the cafe's monkey logo, its name in spaced serif capitals, opening hours and three large gold-edged buttons for the menu, a Google review and Instagram. Quiet, elegant menu-card styling.">
 <meta name="theme-color" content="#F4EDE0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +55,7 @@ nav{display:grid;gap:12px}
 .t span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldink);margin-top:3px}
 .main .t span{color:#D9C08E}
 .arr{flex:none;width:20px;height:20px;opacity:.7}
+.addr{margin:18px 0 0;text-align:center;font-family:Jost,system-ui,sans-serif;font-size:13px;line-height:1.5;color:var(--muted)}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;line-height:1.6;color:var(--muted)}
 footer a{color:var(--ink);text-decoration:none;font-weight:500}
 @media (prefers-reduced-motion:reduce){.b{transition:none}}
@@ -68,19 +79,25 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500}
       <span class="t"><strong>Our Menu</strong><span>Food, coffee &amp; coolers</span></span>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-    <a class="b" id="feedback" href="#" target="_blank" rel="noopener">
+    <a class="b" id="feedback" href="https://g.page/r/CTHHTpKe8yqTEAE/review" target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
       <span class="t"><strong>Review</strong><span>Rate us on Google</span></span>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-    <a class="b" id="instagram" href="#" target="_blank" rel="noopener">
+    <a class="b" id="instagram" href="https://www.instagram.com/svaasacafe/" target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
       <span class="t"><strong>Instagram</strong><span id="ighandle">@Svaasacafe</span></span>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </a>
+    <a class="b" id="directions" href="https://g.page/r/CTHHTpKe8yqTEAE" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <span class="t"><strong>Find us</strong><span>Directions on Google Maps</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
   </nav>
+  <p class="addr">5th floor, MR Orchard (rooftop), 4th Cross Rd, Ananth Nagar Phase 1, Electronic City, Bengaluru 560100</p>
 
-  <footer>Śvaasa Rooftop Cafe · <a id="igfoot" href="#" target="_blank" rel="noopener">@Svaasacafe</a></footer>
+  <footer>Śvaasa Rooftop Cafe · <a id="igfoot" href="https://www.instagram.com/svaasacafe/" target="_blank" rel="noopener">@Svaasacafe</a></footer>
 </div>
 <script>
 {
@@ -89,12 +106,14 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500}
     menu: "menu/index.html",
     feedback: "https://g.page/r/CTHHTpKe8yqTEAE/review",
     instagram: "https://www.instagram.com/svaasacafe/",
+    directions: "https://g.page/r/CTHHTpKe8yqTEAE",
     handle: "@Svaasacafe"
   };
   const OPEN = [10*60+30, 22*60+30]; // 10:30 am to 10:30 pm, India time
   document.getElementById("menu").href = LINKS.menu;
   document.getElementById("feedback").href = LINKS.feedback;
   document.getElementById("instagram").href = LINKS.instagram;
+  document.getElementById("directions").href = LINKS.directions;
   const f = document.getElementById("igfoot"); f.href = LINKS.instagram; f.textContent = LINKS.handle;
   document.getElementById("ighandle").textContent = LINKS.handle;
   try {
