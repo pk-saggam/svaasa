@@ -162,7 +162,7 @@
   (function every() {
     setTimeout(function () { if (!document.hidden) cheer(); every(); }, 18000 + Math.random() * 12000);
   })();
-  setTimeout(cheer, 3000);
+  setTimeout(cheer, /merry/i.test(location.hash) ? 600 : 3000); /* add #merry to the address to see it at once */
 
   mc.style.transform = 'translate(8px,0)';
   if (!still) { mc.classList.add('walk'); setTimeout(walk, 100); }
