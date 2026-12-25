@@ -44,11 +44,6 @@
     '@keyframes mcb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8%)}}' +
     '@keyframes mcf{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4%)}}' +
     '@keyframes mcj{0%,100%{transform:translateY(0)}45%{transform:translateY(-14%) scale(1.06)}}' +
-    /* phones: smaller, and he walks in his own strip along the bottom, so the menu never sits behind him */
-    '#mc.lane{width:58px;height:64px;bottom:calc(4px + env(safe-area-inset-bottom))}' +
-    '#mc-lane{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom));background:rgba(244,237,224,.97);border-top:1px solid rgba(184,151,90,.5);z-index:2147482999;pointer-events:none}' +
-    'body.mc-lane #mc-lane{display:block}' +
-    'body.mc-lane{padding-bottom:calc(76px + env(safe-area-inset-bottom))}' +
     '@media print{#mc{display:none}}';
   document.head.appendChild(css);
 
@@ -61,36 +56,14 @@
     '<span class="top">' + img('body-left', 'bl') + img('body-right', 'br') + '</span></span>' +
     '<span class="front">' + img('front-leg-left', 'fl') + img('front-leg-right', 'fr') + '<span class="top">' + img('front-body', 'fb') + faces + '</span></span>' +
     '</span>';
-  var strip = document.createElement('div'); strip.id = 'mc-lane'; strip.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(strip);
   document.body.appendChild(mc);
 
   var x = 8, y = 0;
-  /* Where he may walk: in the empty margins beside the page content when they are wide
-     enough for him (desktop), otherwise only along the bottom edge (phones). */
-  var content = document.querySelector('main.wrap') || document.querySelector('.wrap') || document.querySelector('main');
-  function room() {
-    var W = document.documentElement.clientWidth, r = content ? content.getBoundingClientRect() : { left: 0, right: W };
-    var big = 104 + 8, sides = [];
-    if (r.left >= big) sides.push([4, r.left - big + 4]);
-    if (W - r.right >= big) sides.push([r.right + 4, W - big]);
-    var lane = !sides.length;
-    mc.classList.toggle('lane', lane);
-    document.body.classList.toggle('mc-lane', lane);
-    return { lane: lane, sides: sides, W: W };
-  }
   function walk() {
-    var R = room(), nx, ny;
+    var maxX = Math.max(0, document.documentElement.clientWidth - mc.offsetWidth);
     var maxY = Math.max(0, window.innerHeight - mc.offsetHeight - 10);
-    if (R.lane) {
-      var maxX = Math.max(0, R.W - mc.offsetWidth);
-      nx = x > maxX / 2 ? Math.random() * maxX * 0.25 : maxX * (0.75 + Math.random() * 0.25);
-      ny = 0;
-    } else {
-      var side = R.sides[R.sides.length - 1]; /* one margin only, so he never crosses the content */
-      nx = side[0] + Math.random() * Math.max(0, side[1] - side[0]);
-      ny = -Math.random() * maxY;
-    }
+    var nx = x > maxX / 2 ? Math.random() * maxX * 0.25 : maxX * (0.75 + Math.random() * 0.25);
+    var ny = -Math.random() * maxY;
     var secs = Math.max(1.5, Math.sqrt((nx - x) * (nx - x) + (ny - y) * (ny - y)) / 65);
     mc.classList.toggle('right', nx > x);
     mc.style.transitionDuration = secs + 's';
@@ -156,13 +129,6 @@
     }, 4500 + Math.random() * 3000);
   })();
 
-  var R0 = room();
-  window.addEventListener('resize', room);
-  if (!R0.lane) x = R0.sides[R0.sides.length - 1][0];
-  /* place him without animating, so he does not walk across the page on load */
-  mc.style.transition = 'none';
-  mc.style.transform = 'translate(' + x + 'px,0)';
-  void mc.offsetWidth;
-  mc.style.transition = '';
+  mc.style.transform = 'translate(8px,0)';
   if (!still) { mc.classList.add('walk'); setTimeout(walk, 100); }
 })();
