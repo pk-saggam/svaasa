@@ -159,6 +159,10 @@
   var R0 = room();
   window.addEventListener('resize', room);
   if (!R0.lane) x = R0.sides[R0.sides.length - 1][0];
+  /* place him without animating, so he does not walk across the page on load */
+  mc.style.transition = 'none';
   mc.style.transform = 'translate(' + x + 'px,0)';
+  void mc.offsetWidth;
+  mc.style.transition = '';
   if (!still) { mc.classList.add('walk'); setTimeout(walk, 100); }
 })();
