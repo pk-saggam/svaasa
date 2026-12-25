@@ -67,9 +67,10 @@
   document.body.appendChild(mc);
 
   var x = 8, y = 0;
-  var holding = 0;
+  var holding = 0, wt;
   function walk() {
-    if (holding) { setTimeout(walk, 400); return; }
+    clearTimeout(wt);
+    if (holding) return;
     var maxX = Math.max(0, document.documentElement.clientWidth - mc.offsetWidth);
     var maxY = Math.max(0, window.innerHeight - mc.offsetHeight - 10);
     var nx = x > maxX / 2 ? Math.random() * maxX * 0.25 : maxX * (0.75 + Math.random() * 0.25);
@@ -79,7 +80,7 @@
     mc.style.transitionDuration = secs + 's';
     mc.style.transform = 'translate(' + nx + 'px,' + ny + 'px)';
     x = nx; y = ny;
-    setTimeout(walk, secs * 1000);
+    wt = setTimeout(walk, secs * 1000);
   }
 
   /* ---------- reactions ---------- */
@@ -142,7 +143,7 @@
   /* Merry Christmas: he stops, faces you and holds the banner up for a few seconds */
   function cheer() {
     if (busy >= 2 || holding) return;
-    holding = 1;
+    holding = 1; clearTimeout(wt);
     var m = new DOMMatrix(getComputedStyle(mc).transform);
     x = m.m41; y = m.m42;
     /* keep room above his head for the banner */
@@ -157,6 +158,7 @@
     setTimeout(function () {
       mc.classList.remove('cheer', 'funny'); list[GRIN].classList.remove('on');
       busy = 0; holding = 0;
+      if (!still) walk(); /* set off again straight after the banner */
     }, 4000);
   }
   (function every() {
@@ -165,5 +167,5 @@
   setTimeout(cheer, /merry/i.test(location.hash) ? 600 : 3000); /* add #merry to the address to see it at once */
 
   mc.style.transform = 'translate(8px,0)';
-  if (!still) { mc.classList.add('walk'); setTimeout(walk, 100); }
+  if (!still) { mc.classList.add('walk'); wt = setTimeout(walk, 100); }
 })();
