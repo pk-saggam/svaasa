@@ -44,6 +44,13 @@
     '@keyframes mcb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8%)}}' +
     '@keyframes mcf{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4%)}}' +
     '@keyframes mcj{0%,100%{transform:translateY(0)}45%{transform:translateY(-14%) scale(1.06)}}' +
+    /* now and then he holds up a "Merry Christmas" banner over his head */
+    '#mc .ban{position:absolute;left:50%;top:auto;width:auto;height:auto;bottom:100%;margin-bottom:-6px;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;pointer-events:none}' +
+    '#mc.cheer .ban{opacity:1;visibility:visible;transform:translateX(-50%) scale(1)}' +
+    '#mc .ban b{display:block;white-space:nowrap;padding:5px 12px;background:#8B1E2D;color:#fff;border:2px solid #B8975A;border-radius:4px;font:700 15px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
+    '#mc .ban i{position:absolute;top:100%;width:3px;height:30px;background:#6E5120;border-radius:2px}' +
+    '#mc .ban i:first-of-type{left:16%}#mc .ban i:last-of-type{right:16%}' +
+    '#mc.cheer .rig{animation:mcj .9s ease-out infinite}' +
     '@media print{#mc{display:none}}';
   document.head.appendChild(css);
 
@@ -55,11 +62,14 @@
     '<span class="side"><span class="legs">' + img('leg-far', 'far') + img('leg-near', 'near') + '</span>' +
     '<span class="top">' + img('body-left', 'bl') + img('body-right', 'br') + '</span></span>' +
     '<span class="front">' + img('front-leg-left', 'fl') + img('front-leg-right', 'fr') + '<span class="top">' + img('front-body', 'fb') + faces + '</span></span>' +
-    '</span>';
+    '</span>' +
+    '<span class="ban" aria-hidden="true"><b>Merry Christmas</b><i></i><i></i></span>';
   document.body.appendChild(mc);
 
   var x = 8, y = 0;
+  var holding = 0;
   function walk() {
+    if (holding) { setTimeout(walk, 400); return; }
     var maxX = Math.max(0, document.documentElement.clientWidth - mc.offsetWidth);
     var maxY = Math.max(0, window.innerHeight - mc.offsetHeight - 10);
     var nx = x > maxX / 2 ? Math.random() * maxX * 0.25 : maxX * (0.75 + Math.random() * 0.25);
@@ -128,6 +138,31 @@
       idle();
     }, 4500 + Math.random() * 3000);
   })();
+
+  /* Merry Christmas: he stops, faces you and holds the banner up for a few seconds */
+  function cheer() {
+    if (busy >= 2 || holding) return;
+    holding = 1;
+    var m = new DOMMatrix(getComputedStyle(mc).transform);
+    x = m.m41; y = m.m42;
+    /* keep room above his head for the banner */
+    y = Math.max(y, 56 - (window.innerHeight - 4 - mc.offsetHeight));
+    mc.style.transition = 'none';
+    mc.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    void mc.offsetWidth;
+    mc.style.transition = '';
+    busy = 2; clearTimeout(timer);
+    [].forEach.call(list, function (f) { f.classList.remove('on'); });
+    list[GRIN].classList.add('on'); mc.classList.add('funny', 'cheer'); move('');
+    setTimeout(function () {
+      mc.classList.remove('cheer', 'funny'); list[GRIN].classList.remove('on');
+      busy = 0; holding = 0;
+    }, 4000);
+  }
+  (function every() {
+    setTimeout(function () { if (!document.hidden) cheer(); every(); }, 18000 + Math.random() * 12000);
+  })();
+  setTimeout(cheer, 3000);
 
   mc.style.transform = 'translate(8px,0)';
   if (!still) { mc.classList.add('walk'); setTimeout(walk, 100); }
