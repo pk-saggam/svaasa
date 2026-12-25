@@ -42,7 +42,7 @@
     var fade = Math.min(1, (p.end - p.y) / 70);
     if (fade <= 0) return;
     cx.save();
-    cx.globalAlpha = fade * (behind ? 0.6 : 0.9);
+    cx.globalAlpha = fade * (behind ? 0.3 : 0.45);
     cx.translate(p.x + Math.sin(p.phase) * p.sway, p.y);
     cx.rotate(p.angle);
     cx.fillStyle = cx.strokeStyle = p.color;
