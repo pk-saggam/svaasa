@@ -44,9 +44,11 @@
     '@keyframes mcb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8%)}}' +
     '@keyframes mcf{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4%)}}' +
     '@keyframes mcj{0%,100%{transform:translateY(0)}45%{transform:translateY(-14%) scale(1.06)}}' +
-    /* phones: smaller, and he keeps to a strip along the bottom so he never covers the menu */
-    '#mc.lane{width:72px;height:80px}' +
-    'body.mc-lane{padding-bottom:calc(88px + env(safe-area-inset-bottom))}' +
+    /* phones: smaller, and he walks in his own strip along the bottom, so the menu never sits behind him */
+    '#mc.lane{width:58px;height:64px;bottom:calc(4px + env(safe-area-inset-bottom))}' +
+    '#mc-lane{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom));background:rgba(244,237,224,.97);border-top:1px solid rgba(184,151,90,.5);z-index:2147482999;pointer-events:none}' +
+    'body.mc-lane #mc-lane{display:block}' +
+    'body.mc-lane{padding-bottom:calc(76px + env(safe-area-inset-bottom))}' +
     '@media print{#mc{display:none}}';
   document.head.appendChild(css);
 
@@ -59,6 +61,8 @@
     '<span class="top">' + img('body-left', 'bl') + img('body-right', 'br') + '</span></span>' +
     '<span class="front">' + img('front-leg-left', 'fl') + img('front-leg-right', 'fr') + '<span class="top">' + img('front-body', 'fb') + faces + '</span></span>' +
     '</span>';
+  var strip = document.createElement('div'); strip.id = 'mc-lane'; strip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(strip);
   document.body.appendChild(mc);
 
   var x = 8, y = 0;
