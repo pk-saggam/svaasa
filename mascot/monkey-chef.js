@@ -3,8 +3,21 @@
 (function () {
   'use strict';
   var me = document.currentScript;
+
+  /* ===== WHICH LOOK THE MONKEY WEARS =====
+     'chef'    = everyday chef outfit, no banner
+     'newyear' = party outfit, and now and then he holds up "Happy New Year"
+     To switch, change LOOK below. Add #newyear to the page address to preview that look. */
+  var LOOK = 'chef';
+  var LOOKS = {
+    chef: { dir: '', banner: '' },
+    newyear: { dir: 'newyear/', banner: 'Happy New Year' }
+  };
+  var preview = /newyear/i.test(location.hash);
+  var look = LOOKS[preview ? 'newyear' : LOOK];
+
   function src(n) {
-    return window.MONKEY_IMG ? window.MONKEY_IMG[n] : new URL('monkey-' + n + '.webp', me.src).href;
+    return new URL(look.dir + 'monkey-' + n + '.webp', me.src).href;
   }
   function img(n, cls) { return '<img class="' + cls + '" alt="" src="' + src(n) + '">'; }
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,11 +57,11 @@
     '@keyframes mcb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8%)}}' +
     '@keyframes mcf{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-4%)}}' +
     '@keyframes mcj{0%,100%{transform:translateY(0)}45%{transform:translateY(-14%) scale(1.06)}}' +
-    /* now and then he holds up a "Merry Christmas" banner over his head */
-    '#mc .ban{position:absolute;left:50%;top:auto;width:auto;height:auto;bottom:100%;margin-bottom:-6px;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;pointer-events:none}' +
+    /* looks with a banner: now and then he holds it up over his head */
+    '#mc .ban{position:absolute;left:50%;top:auto;width:auto;height:auto;bottom:100%;margin-bottom:16px;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;pointer-events:none}' +
     '#mc.cheer .ban{opacity:1;visibility:visible;transform:translateX(-50%) scale(1)}' +
-    '#mc .ban b{display:block;white-space:nowrap;padding:5px 12px;background:#8B1E2D;color:#fff;border:2px solid #B8975A;border-radius:4px;font:700 15px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
-    '#mc .ban i{position:absolute;top:100%;width:3px;height:30px;background:#6E5120;border-radius:2px}' +
+    '#mc .ban b{display:block;white-space:nowrap;padding:5px 12px;background:#14213D;color:#fff;border:2px solid #B8975A;border-radius:4px;font:700 15px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
+    '#mc .ban i{position:absolute;top:100%;width:3px;height:62px;background:#6E5120;border-radius:2px}' +
     '#mc .ban i:first-of-type{left:16%}#mc .ban i:last-of-type{right:16%}' +
     '#mc.cheer .rig{animation:mcj .9s ease-out infinite}' +
     '@media print{#mc{display:none}}';
@@ -63,7 +76,7 @@
     '<span class="top">' + img('body-left', 'bl') + img('body-right', 'br') + '</span></span>' +
     '<span class="front">' + img('front-leg-left', 'fl') + img('front-leg-right', 'fr') + '<span class="top">' + img('front-body', 'fb') + faces + '</span></span>' +
     '</span>' +
-    '<span class="ban" aria-hidden="true"><b>Merry Christmas</b><i></i><i></i></span>';
+    (look.banner ? '<span class="ban" aria-hidden="true"><b>' + look.banner + '</b><i></i><i></i></span>' : '');
   document.body.appendChild(mc);
 
   var x = 8, y = 0;
@@ -140,14 +153,15 @@
     }, 4500 + Math.random() * 3000);
   })();
 
-  /* Merry Christmas: he stops, faces you and holds the banner up for a few seconds */
+  /* the banner: he stops, faces you and holds the banner up for a few seconds */
   function cheer() {
     if (busy >= 2 || holding) return;
     holding = 1; clearTimeout(wt);
     var m = new DOMMatrix(getComputedStyle(mc).transform);
     x = m.m41; y = m.m42;
-    /* keep room above his head for the banner */
-    y = Math.max(y, 56 - (window.innerHeight - 4 - mc.offsetHeight));
+    /* keep room above his head and at the sides for the banner */
+    x = Math.min(Math.max(x, 22), document.documentElement.clientWidth - mc.offsetWidth - 22);
+    y = Math.max(y, 78 - (window.innerHeight - 4 - mc.offsetHeight));
     mc.style.transition = 'none';
     mc.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     void mc.offsetWidth;
@@ -161,10 +175,12 @@
       if (!still) walk(); /* set off again straight after the banner */
     }, 4000);
   }
-  (function every() {
-    setTimeout(function () { if (!document.hidden) cheer(); every(); }, 18000 + Math.random() * 12000);
-  })();
-  setTimeout(cheer, /merry/i.test(location.hash) ? 600 : 3000); /* add #merry to the address to see it at once */
+  if (look.banner) {
+    (function every() {
+      setTimeout(function () { if (!document.hidden) cheer(); every(); }, 18000 + Math.random() * 12000);
+    })();
+    setTimeout(cheer, preview ? 600 : 3000);
+  }
 
   mc.style.transform = 'translate(8px,0)';
   if (!still) { mc.classList.add('walk'); wt = setTimeout(walk, 100); }
