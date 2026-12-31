@@ -7,14 +7,17 @@
   /* ===== WHICH LOOK THE MONKEY WEARS =====
      'chef'    = everyday chef outfit, no banner
      'newyear' = party outfit, and now and then he holds up "Happy New Year"
-     To switch, change LOOK below. Add #newyear to the page address to preview that look. */
+     LOOK is the everyday look. The New Year look replaces it until the moment in
+     NEWYEAR_UNTIL (India time), then he changes back by himself.
+     Add #newyear to the page address to preview the New Year look at any time. */
   var LOOK = 'chef';
+  var NEWYEAR_UNTIL = '2027-01-02T00:00:00+05:30';
   var LOOKS = {
     chef: { dir: '', banner: '' },
     newyear: { dir: 'newyear/', banner: 'Happy New Year' }
   };
   var preview = /newyear/i.test(location.hash);
-  var look = LOOKS[preview ? 'newyear' : LOOK];
+  var look = LOOKS[preview || Date.now() < Date.parse(NEWYEAR_UNTIL) ? 'newyear' : LOOK];
 
   function src(n) {
     return new URL(look.dir + 'monkey-' + n + '.webp', me.src).href;
